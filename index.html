@@ -25,7 +25,7 @@
             <img src="img/logo-cendikiawan.png" alt="Logo Perpustakaan Cendikiawan" width="34" height="34"
               class="brand-logo">
           </span>
-          <span>Perpustakaan Cendikiawan</span>
+          <span class="brand-name">Perpustakaan Cendikiawan</span>
         </a>
 
         <button class="navbar-toggler touch-target" type="button" data-bs-toggle="collapse" data-bs-target="#navUtama"
@@ -45,7 +45,7 @@
             <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
           </ul>
 
-          <div class="d-flex flex-wrap align-items-center gap-2">
+          <div class="navbar-actions d-flex flex-wrap align-items-center gap-2">
             <button id="btnTema" type="button" class="btn btn-outline-light btn-sm touch-target" aria-pressed="false">
               Mode Gelap
             </button>
@@ -69,7 +69,7 @@
                 <div class="col-12 col-lg-7">
                   <h1 class="display-5 fw-bold mb-3">Perpustakaan Cendikiawan</h1>
                   <p class="lead hero-lead mb-4">Katalog kurasi buku teknologi, sastra, sains, sejarah, dan filsafat dengan pemeriksaan stok rak serta peminjaman terstruktur.</p>
-                  <div class="d-flex flex-wrap gap-2">
+                  <div class="hero-cta-group d-flex flex-wrap gap-2">
                     <a href="#katalog" class="btn btn-hero-primary btn-lg touch-target">Telusuri Katalog Buku</a>
                     <a href="wireframe.html" class="btn btn-outline-light btn-lg touch-target">Tinjau Wireframe</a>
                   </div>
@@ -89,7 +89,7 @@
                 <div class="col-12 col-lg-7">
                   <p class="display-5 fw-bold editorial-serif mb-3">Periksa Ketersediaan Rak Seketika</p>
                   <p class="lead hero-lead mb-4">Saring judul berdasarkan bidang ilmu, simpan daftar bacaan ke Rak Saya, dan ajukan peminjaman langsung dari kartu koleksi.</p>
-                  <a href="#katalog" class="btn btn-hero-primary btn-lg touch-target">Buka Daftar Pinjaman</a>
+                  <a href="#katalog" class="btn btn-hero-primary btn-lg hero-cta-btn touch-target">Buka Daftar Pinjaman</a>
                 </div>
                 <div class="col-12 col-lg-5 d-none d-md-flex justify-content-lg-end justify-content-center">
                   <div class="hero-shelf" aria-label="Contoh koleksi pemrograman web">
@@ -106,7 +106,7 @@
                 <div class="col-12 col-lg-7">
                   <p class="display-5 fw-bold editorial-serif mb-3">Tersambung ke Arsip Open Library</p>
                   <p class="lead hero-lead mb-4">Bila judul riset belum tersedia di rak lokal, cari data edisi bibliografi global secara langsung dari portal ini.</p>
-                  <a href="#arsip-global" class="btn btn-hero-primary btn-lg touch-target">Cari Arsip Global</a>
+                  <a href="#arsip-global" class="btn btn-hero-primary btn-lg hero-cta-btn touch-target">Cari Arsip Global</a>
                 </div>
                 <div class="col-12 col-lg-5 d-none d-md-flex justify-content-lg-end justify-content-center">
                   <div class="hero-shelf" aria-label="Contoh koleksi referensi sains dan rekayasa">
@@ -125,7 +125,7 @@
               <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
               <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
             </div>
-            <div class="d-flex gap-2">
+            <div class="hero-nav-group d-flex gap-2">
               <button class="btn btn-outline-light btn-sm touch-target px-3" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Slide sebelumnya">Sebelumnya</button>
               <button class="btn btn-outline-light btn-sm touch-target px-3" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Slide berikutnya">Berikutnya</button>
             </div>
@@ -134,15 +134,15 @@
       </div>
 
       <div class="ledger-strip">
-        <div class="container py-2 d-flex flex-wrap justify-content-between align-items-center gap-2 small">
-          <div class="d-flex flex-wrap align-items-center gap-3">
-            <span>Katalog lokal: <strong id="statTotalBuku">0</strong> judul (<strong id="statTersedia">0</strong> tersedia)</span>
+        <div class="ledger-inner container py-2 d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+          <div class="ledger-stats d-flex flex-wrap align-items-center gap-3">
+            <span class="ledger-stat">Katalog lokal: <strong id="statTotalBuku">0</strong> judul (<strong id="statTersedia">0</strong> tersedia)</span>
             <span class="ledger-sep" aria-hidden="true">|</span>
-            <span>Tersimpan di Rak Saya: <strong id="statFavorit">0</strong></span>
+            <span class="ledger-stat">Tersimpan di Rak Saya: <strong id="statFavorit">0</strong></span>
           </div>
-          <div class="d-flex align-items-center gap-2">
+          <div class="ledger-attendance d-flex align-items-center gap-2">
             <span>Kehadiran sesi ini: <strong id="statKunjungan">0</strong></span>
-            <button id="btnCatatKunjungan" type="button" class="btn btn-outline-primary btn-sm py-1 px-2">Catat (+1)</button>
+            <button id="btnCatatKunjungan" type="button" class="btn btn-outline-primary btn-sm touch-target px-3">Catat (+1)</button>
           </div>
         </div>
       </div>
