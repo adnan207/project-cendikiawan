@@ -1,4 +1,5 @@
 const URL_KATALOG_LOKAL = "data/buku.json";
+const URL_EBOOK_GRATIS = "data/ebook-gratis.json";
 const URL_OPEN_LIBRARY = "https://openlibrary.org/search.json";
 
 const COVER_ID_DIABAIKAN = new Set([10453339, 6258785, 6044129, 5729851]);
@@ -107,13 +108,11 @@ async function cariOpenLibrary(query, limit = 6) {
   }
 }
 
-// Ebook gratis perpus.org tinggal di file yang sama dengan katalog lokal
-// (scripts/scrape_perpus.py menggabungkannya ke data/buku.json), dibedakan
-// lewat field "sumber": "perpus". Skemanya beda (tanpa cover/stok), jadi
-// dirender di seksi terpisah oleh app.js.
+// Ebook gratis perpus.org disimpan di file terpisah dari katalog lokal
+// (scripts/scrape_perpus.py). Skemanya beda (tanpa stok/rak), jadi dimuat
+// dan dirender di seksi terpisah oleh app.js.
 async function ambilEbookGratis() {
-  const data = await ambilKatalogBuku();
-  return data.filter((buku) => buku.sumber === "perpus");
+  return ambilKatalogBuku(URL_EBOOK_GRATIS);
 }
 
 window.PerpusAPI = {

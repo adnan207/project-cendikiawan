@@ -354,7 +354,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       const data = await window.PerpusAPI.ambilKatalogBuku();
-      state.semuaBuku = data.filter((buku) => buku.sumber !== "perpus");
+      state.semuaBuku = data;
       isiOpsiSelectPinjam();
       perbaruiStatistik();
       renderKatalog();
@@ -392,8 +392,24 @@ document.addEventListener("DOMContentLoaded", () => {
       const card = buatElemen("article", "card h-100 book-card shadow-sm");
       const body = buatElemen("div", "card-body d-flex flex-column");
 
-      const monogram = buatElemen("div", "api-cover-monogram mb-3", buku.judul.trim().slice(0, 2).toUpperCase());
-      monogram.setAttribute("aria-hidden", "true");
+      const wrapCover = buatElemen("div", "img-zoom-wrap");
+      const buatMonogram = () => {
+        wrapCover.innerHTML = "";
+        const monogram = buatElemen("div", "api-cover-monogram", buku.judul.trim().slice(0, 2).toUpperCase());
+        monogram.setAttribute("aria-hidden", "true");
+        wrapCover.appendChild(monogram);
+      };
+      if (buku.cover) {
+        const imgCover = document.createElement("img");
+        imgCover.src = buku.cover;
+        imgCover.alt = `Sampul buku ${buku.judul}`;
+        imgCover.className = "book-cover";
+        imgCover.loading = "lazy";
+        imgCover.addEventListener("error", buatMonogram);
+        wrapCover.appendChild(imgCover);
+      } else {
+        buatMonogram();
+      }
 
       const metaTop = buatElemen("div", "d-flex justify-content-between align-items-center gap-2 mb-2");
       metaTop.appendChild(buatElemen("span", "book-meta-category", buku.kategori));
@@ -402,7 +418,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       body.append(
-        monogram,
         metaTop,
         buatElemen("h3", "h5 editorial-serif card-title fw-bold mb-2", buku.judul)
       );
@@ -421,7 +436,7 @@ document.addEventListener("DOMContentLoaded", () => {
       link.rel = "noopener noreferrer";
       body.appendChild(link);
 
-      card.appendChild(body);
+      card.append(wrapCover, body);
       col.appendChild(card);
       fragment.appendChild(col);
     });
