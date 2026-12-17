@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wireframe low-fidelity grayscale Perpustakaan Cendikiawan: penerapan materi Pertemuan 2 Prinsip Desain UI/UX &amp; Wireframing.">
+  <title>Wireframe Low-Fidelity | Perpustakaan Cendikiawan</title>
+  <link rel="icon" type="image/png" href="img/logo-cendikiawan.png">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f3f4f6;
+      color: #111827;
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .wf-container { max-width: 1120px; margin: 0 auto; }
+    .wf-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 2px solid #9ca3af;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .wf-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      background: #1f2937;
+      color: #f9fafb;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .wf-notes {
+      background: #e5e7eb;
+      border: 1px dashed #6b7280;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+    .wf-board {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 992px) {
+      .wf-board { grid-template-columns: 2fr 1fr; }
+    }
+    .wf-frame {
+      background: #ffffff;
+      border: 2px solid #4b5563;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .wf-box {
+      background: #e5e7eb;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+    .wf-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .wf-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .wf-dark { background: #d1d5db; font-weight: 600; }
+    .wf-tall { min-height: 96px; display: flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <div class="wf-container">
+    <header class="wf-header">
+      <div>
+        <h1 style="margin: 0 0 4px;">Wireframe Low-Fidelity: Perpustakaan Cendikiawan</h1>
+        <p style="margin: 0; color: #4b5563;">Materi Pertemuan 2: Skala 8px, Hierarki Visual (60-30-10), &amp; Target Sentuh ≥ 44px</p>
+      </div>
+      <a class="wf-btn" href="index.html">Kembali ke Aplikasi Utama</a>
+    </header>
+
+    <section class="wf-notes" aria-label="Ringkasan Token Desain">
+      <h2 style="margin-top: 0; font-size: 1.15rem;">Spesifikasi Grid &amp; Tipografi (P2)</h2>
+      <ul style="margin-bottom: 0;">
+        <li><strong>Aturan Warna 60-30-10:</strong> 60% Kertas netral (<code>#F8FAFC</code>) &amp; vellum (<code>#EEF3F8</code>), 30% Biru navy logo (<code>#003866</code>), 10% Aksen biru utama (<code>#00508C</code>) dengan highlight cyan, zaitun, dan amber dari logo (kontras teks ≥ 4.5:1).</li>
+        <li><strong>Skala Tipografi:</strong> H1 Hero (2.25rem–3rem), H2 Section (1.5rem), H3 Kartu (1.15rem), Teks Bodi (1rem / 16px).</li>
+        <li><strong>Responsif:</strong> Mobile (&lt;768px) 1 kolom, Tablet (768–1024px) 2 kolom, Desktop (&gt;1024px) 3 kolom.</li>
+      </ul>
+    </section>
+
+    <main class="wf-board">
+      <article class="wf-frame">
+        <h2 style="margin-top: 0; font-size: 1.1rem;">Desktop Layout (1280px, 3 Kolom)</h2>
+        <div class="wf-box wf-dark">Sticky Navbar: Brand | Beranda, Katalog, Kurasi, Jadwal, Arsip Global, FAQ, Kontak | [Mode Gelap] [Rak Saya (0)]</div>
+        <div class="wf-box wf-tall wf-dark">Hero Carousel (3 Slide Ruang Baca, Sirkulasi, Open Library) + Ledger Koleksi Ringkas</div>
+        <div class="wf-box">Toolbar Katalog: [Cari Judul/Penulis] [Filter Kategori] [Tersedia Saja] [Urutkan]</div>
+        <div class="wf-row-3">
+          <div class="wf-box wf-tall">Card Buku #1<br>(Sampul Asli + Rak + Pinjam)</div>
+          <div class="wf-box wf-tall">Card Buku #2<br>(Sampul Asli + Rak + Pinjam)</div>
+          <div class="wf-box wf-tall">Card Buku #3<br>(Sampul Asli + Rak + Pinjam)</div>
+        </div>
+        <div class="wf-box">Direktori Rak Interaktif (Prosedur + CSS3 Grid 3 Kolom Rak A-E) &amp; Tabel Semantik Jadwal</div>
+        <div class="wf-row-2">
+          <div class="wf-box wf-tall">Catatan Kurasi Koleksi &amp; FAQ Accordion</div>
+          <div class="wf-box wf-tall">Form Kontak Bervalidasi + Alamat</div>
+        </div>
+        <div class="wf-box wf-dark">Footer: Ringkasan Proyek &amp; Tautan Wireframe</div>
+      </article>
+
+      <article class="wf-frame">
+        <h2 style="margin-top: 0; font-size: 1.1rem;">Mobile Layout (375px, 1 Kolom)</h2>
+        <div class="wf-box wf-dark">Navbar + Hamburger [≡] + Rak (0)</div>
+        <div class="wf-box wf-tall wf-dark">Hero Slide (1 Kolom)</div>
+        <div class="wf-box">Search &amp; Filter Stack Vertikal (min-height 44px)</div>
+        <div class="wf-box">Card Buku #1 (Lebar Penuh 100%)</div>
+        <div class="wf-box">Card Buku #2 (Lebar Penuh 100%)</div>
+        <div class="wf-box">Tabel Jadwal (Horizontal Scroll Aman)</div>
+        <div class="wf-box">FAQ Accordion + Form Kontak</div>
+        <div class="wf-box wf-dark">Footer Ringkas</div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

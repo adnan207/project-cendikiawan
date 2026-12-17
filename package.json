@@ -1,0 +1,12 @@
+{
+  "name": "perpustakaan-cendikiawan",
+  "version": "1.0.0",
+  "description": "Aplikasi web Perpustakaan Cendikiawan yang mengintegrasikan materi Pemrograman Desain Web Pertemuan 1-16 (UI/UX Wireframe, HTML5 Semantik, CSS3 Grid/Flexbox/Animasi, JS DOM/Validasi/localStorage, Bootstrap 5.3.3, Fetch API & JSON).",
+  "private": true,
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3"
+  }
+}

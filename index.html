@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Perpustakaan Cendikiawan: portal katalog buku digital, kurasi ruang baca, jadwal layanan, peminjaman daring, dan penelusuran arsip terbuka.">
+  <meta name="theme-color" content="#003866">
+  <title>Perpustakaan Cendikiawan | Katalog &amp; Ruang Baca Digital</title>
+  <link rel="icon" type="image/png" href="img/logo-cendikiawan.png">
+  <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="visually-hidden-focusable skip-link btn btn-primary" href="#konten-utama">Lompat ke konten utama</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-slate-primary navbar-editorial sticky-top"
+      aria-label="Navigasi Utama">
+      <div class="container">
+        <a class="navbar-brand editorial-serif fw-bold d-flex align-items-center gap-2" href="#beranda">
+          <span class="brand-logo-wrap">
+            <img src="img/logo-cendikiawan.png" alt="Logo Perpustakaan Cendikiawan" width="34" height="34"
+              class="brand-logo">
+          </span>
+          <span>Perpustakaan Cendikiawan</span>
+        </a>
+
+        <button class="navbar-toggler touch-target" type="button" data-bs-toggle="collapse" data-bs-target="#navUtama"
+          aria-controls="navUtama" aria-expanded="false" aria-label="Buka menu navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navUtama">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="#katalog">Katalog</a></li>
+            <li class="nav-item"><a class="nav-link" href="#kurasi">Kurasi</a></li>
+            <li class="nav-item"><a class="nav-link" href="#jadwal">Jadwal</a></li>
+            <li class="nav-item"><a class="nav-link" href="#arsip-global">Arsip Global</a></li>
+            <li class="nav-item"><a class="nav-link" href="#ebook-gratis">Ebook Gratis</a></li>
+            <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+            <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+          </ul>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <button id="btnTema" type="button" class="btn btn-outline-light btn-sm touch-target" aria-pressed="false">
+              Mode Gelap
+            </button>
+            <button type="button" class="btn btn-light btn-sm fw-semibold touch-target"
+              data-bs-toggle="offcanvas" data-bs-target="#offcanvasRak" aria-controls="offcanvasRak">
+              Rak Saya <span id="badgeJumlahRak" class="badge text-bg-dark ms-1">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten-utama">
+    <section id="beranda" class="hero-editorial bg-slate-primary text-light">
+      <div class="container">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row align-items-center g-4 py-4 py-md-5 hero-slide-inner">
+                <div class="col-12 col-lg-7">
+                  <h1 class="display-5 fw-bold mb-3">Perpustakaan Cendikiawan</h1>
+                  <p class="lead hero-lead mb-4">Katalog kurasi buku teknologi, sastra, sains, sejarah, dan filsafat dengan pemeriksaan stok rak serta peminjaman terstruktur.</p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a href="#katalog" class="btn btn-hero-primary btn-lg touch-target">Telusuri Katalog Buku</a>
+                    <a href="wireframe.html" class="btn btn-outline-light btn-lg touch-target">Tinjau Wireframe</a>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-5 d-none d-md-flex justify-content-lg-end justify-content-center">
+                  <div class="hero-shelf" aria-label="Contoh koleksi unggulan Perpustakaan Cendikiawan">
+                    <img src="img/covers/bk-001.jpg" alt="Sampul Buku Ajar Pemrograman Web 1" class="hero-book-cover">
+                    <img src="img/covers/bk-003.jpg" alt="Sampul Bumi Manusia" class="hero-book-cover hero-book-center">
+                    <img src="img/covers/bk-007.jpg" alt="Sampul Filosofi Teras" class="hero-book-cover">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="row align-items-center g-4 py-4 py-md-5 hero-slide-inner">
+                <div class="col-12 col-lg-7">
+                  <p class="display-5 fw-bold editorial-serif mb-3">Periksa Ketersediaan Rak Seketika</p>
+                  <p class="lead hero-lead mb-4">Saring judul berdasarkan bidang ilmu, simpan daftar bacaan ke Rak Saya, dan ajukan peminjaman langsung dari kartu koleksi.</p>
+                  <a href="#katalog" class="btn btn-hero-primary btn-lg touch-target">Buka Daftar Pinjaman</a>
+                </div>
+                <div class="col-12 col-lg-5 d-none d-md-flex justify-content-lg-end justify-content-center">
+                  <div class="hero-shelf" aria-label="Contoh koleksi pemrograman web">
+                    <img src="img/covers/bk-002.jpg" alt="Sampul Belajar Pemrograman Web Dasar" class="hero-book-cover">
+                    <img src="img/covers/bk-012.jpg" alt="Sampul Learning Web Design" class="hero-book-cover hero-book-center">
+                    <img src="img/covers/bk-004.jpg" alt="Sampul Laskar Pelangi" class="hero-book-cover">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="row align-items-center g-4 py-4 py-md-5 hero-slide-inner">
+                <div class="col-12 col-lg-7">
+                  <p class="display-5 fw-bold editorial-serif mb-3">Tersambung ke Arsip Open Library</p>
+                  <p class="lead hero-lead mb-4">Bila judul riset belum tersedia di rak lokal, cari data edisi bibliografi global secara langsung dari portal ini.</p>
+                  <a href="#arsip-global" class="btn btn-hero-primary btn-lg touch-target">Cari Arsip Global</a>
+                </div>
+                <div class="col-12 col-lg-5 d-none d-md-flex justify-content-lg-end justify-content-center">
+                  <div class="hero-shelf" aria-label="Contoh koleksi referensi sains dan rekayasa">
+                    <img src="img/covers/bk-005.jpg" alt="Sampul Kosmos karya Carl Sagan" class="hero-book-cover">
+                    <img src="img/covers/bk-008.jpg" alt="Sampul Clean Code" class="hero-book-cover hero-book-center">
+                    <img src="img/covers/bk-010.jpg" alt="Sampul A Brief History of Time" class="hero-book-cover">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-controls-bar d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 pt-2">
+            <div class="carousel-indicators hero-indicators m-0">
+              <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+              <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+              <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-light btn-sm touch-target px-3" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Slide sebelumnya">Sebelumnya</button>
+              <button class="btn btn-outline-light btn-sm touch-target px-3" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Slide berikutnya">Berikutnya</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ledger-strip">
+        <div class="container py-2 d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <span>Katalog lokal: <strong id="statTotalBuku">0</strong> judul (<strong id="statTersedia">0</strong> tersedia)</span>
+            <span class="ledger-sep" aria-hidden="true">|</span>
+            <span>Tersimpan di Rak Saya: <strong id="statFavorit">0</strong></span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span>Kehadiran sesi ini: <strong id="statKunjungan">0</strong></span>
+            <button id="btnCatatKunjungan" type="button" class="btn btn-outline-primary btn-sm py-1 px-2">Catat (+1)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="katalog" class="py-5">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 pb-3 border-bottom">
+          <div>
+            <h2 class="fw-bold mb-1">Katalog Koleksi Buku</h2>
+            <p class="text-body-secondary mb-0">Setiap kartu menampilkan sampul asli edisi terdaftar beserta lokasi rak
+              dan status eksemplar.</p>
+          </div>
+          <button id="btnRefreshKatalog" type="button" class="btn btn-outline-primary btn-sm touch-target">Muat Ulang
+            Katalog</button>
+        </div>
+
+        <div class="editorial-card p-3 p-md-4 mb-4">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-4">
+              <label for="inputCari" class="form-label fw-semibold small">Cari Judul atau Penulis</label>
+              <input type="search" id="inputCari" class="form-control touch-target"
+                placeholder="Contoh: Bumi Manusia, HTML5, Sagan...">
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+              <label for="selectKategori" class="form-label fw-semibold small">Kategori Keilmuan</label>
+              <select id="selectKategori" class="form-select touch-target">
+                <option value="Semua">Semua Kategori</option>
+                <option value="Teknologi & Web">Teknologi &amp; Web</option>
+                <option value="Sastra">Sastra</option>
+                <option value="Sains">Sains</option>
+                <option value="Sejarah">Sejarah</option>
+                <option value="Filsafat">Filsafat</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+              <label for="selectUrut" class="form-label fw-semibold small">Urutkan</label>
+              <select id="selectUrut" class="form-select touch-target">
+                <option value="judul-asc">Judul (A sampai Z)</option>
+                <option value="tahun-desc">Terbitan Terbaru</option>
+                <option value="stok-desc">Stok Terbanyak</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-2">
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="cekTersedia">
+                <label class="form-check-label" for="cekTersedia">Tersedia saja</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="loadingState" class="text-center py-5 d-none" role="status" aria-live="polite">
+          <div class="spinner-border text-primary mb-2" aria-hidden="true"></div>
+          <p class="mb-0 text-body-secondary">Memuat daftar katalog dari arsip lokal...</p>
+        </div>
+
+        <div id="errorState"
+          class="alert alert-danger d-none align-items-center justify-content-between flex-wrap gap-2" role="alert">
+          <div>
+            <strong>Gagal memuat katalog.</strong>
+            <span id="errorMessage">Terjadi gangguan saat membaca berkas buku.</span>
+          </div>
+          <button id="btnCobaLagi" type="button" class="btn btn-danger btn-sm touch-target">Muat Ulang</button>
+        </div>
+
+        <div id="emptyState" class="text-center py-5 editorial-card d-none">
+          <p class="h5 editorial-serif fw-bold mb-1">Tidak ada judul yang sesuai</p>
+          <p class="text-body-secondary mb-3">Tidak ditemukan koleksi untuk kombinasi kata kunci atau kategori yang
+            dipilih.</p>
+          <button id="btnResetFilter" type="button" class="btn btn-primary btn-sm touch-target">Reset Semua
+            Filter</button>
+        </div>
+
+        <div id="daftarBuku" class="row g-4" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="kurasi" class="py-5 bg-vellum border-top border-bottom">
+      <div class="container">
+        <div class="mb-4 pb-3 border-bottom">
+          <h2 class="fw-bold mb-1">Direktori Rak &amp; Alur Peminjaman</h2>
+          <p class="text-body-secondary mb-0">Temukan lokasi rak di ruang baca utama, atau pilih kategori rak untuk
+            menyaring katalog secara langsung.</p>
+        </div>
+
+        <div class="row g-4 g-lg-5 align-items-start">
+          <div class="col-12 col-lg-4">
+            <h3 class="h5 editorial-serif fw-bold mb-3">Prosedur Peminjaman</h3>
+            <ol class="ps-3 mb-4 d-flex flex-column gap-2">
+              <li>Cari buku pada katalog atau ambil langsung di rak A sampai E.</li>
+              <li>Tekan <strong>Pinjam Buku</strong> pada kartu untuk mencatat formulir.</li>
+              <li>Tunjukkan daftar pinjaman pada panel <strong>Rak Saya</strong> di meja sirkulasi.</li>
+              <li>Kembalikan buku paling lambat 7 hari kalender.</li>
+            </ol>
+
+            <h3 class="h6 editorial-serif fw-bold mb-2">Fasilitas Ruang Baca Utama</h3>
+            <ul class="ps-3 mb-0 small text-body-secondary d-flex flex-column gap-1">
+              <li>48 meja baca individual dilengkapi stopkontak dan Wi-Fi.</li>
+              <li>Loker penitipan tas sebelum memasuki area baca sunyi.</li>
+              <li>Meja Sirkulasi untuk peminjaman, pengembalian, dan bimbingan referensi.</li>
+            </ul>
+          </div>
+
+          <div class="col-12 col-lg-8">
+            <h3 class="h5 editorial-serif fw-bold mb-3">Pembagian Kode Rak Koleksi</h3>
+            <div id="direktoriRak" class="kurasi-grid">
+              <article class="kurasi-card d-flex flex-column">
+                <p class="book-meta-category mb-1">Rak A (A-01 s.d. A-11)</p>
+                <h4 class="h6 editorial-serif fw-bold mb-2">Teknologi &amp; Web</h4>
+                <p class="small text-body-secondary flex-grow-1 mb-3">Pemrograman Web 1, Web Dasar, Clean Code, dan Learning Web Design.</p>
+                <button type="button" class="btn btn-outline-primary btn-sm align-self-start btn-filter-rak touch-target" data-kategori="Teknologi & Web">Lihat Koleksi Rak A</button>
+              </article>
+
+              <article class="kurasi-card d-flex flex-column">
+                <p class="book-meta-category mb-1">Rak B (B-04 s.d. B-07)</p>
+                <h4 class="h6 editorial-serif fw-bold mb-2">Sastra</h4>
+                <p class="small text-body-secondary flex-grow-1 mb-3">Karya roman dan sastra Indonesia termasuk Bumi Manusia dan Laskar Pelangi.</p>
+                <button type="button" class="btn btn-outline-primary btn-sm align-self-start btn-filter-rak touch-target" data-kategori="Sastra">Lihat Koleksi Rak B</button>
+              </article>
+
+              <article class="kurasi-card d-flex flex-column">
+                <p class="book-meta-category mb-1">Rak C (C-01 s.d. C-06)</p>
+                <h4 class="h6 editorial-serif fw-bold mb-2">Sains</h4>
+                <p class="small text-body-secondary flex-grow-1 mb-3">Astronomi dan fisika populer termasuk Kosmos serta A Brief History of Time.</p>
+                <button type="button" class="btn btn-outline-primary btn-sm align-self-start btn-filter-rak touch-target" data-kategori="Sains">Lihat Koleksi Rak C</button>
+              </article>
+
+              <article class="kurasi-card d-flex flex-column">
+                <p class="book-meta-category mb-1">Rak D (D-02 s.d. D-05)</p>
+                <h4 class="h6 editorial-serif fw-bold mb-2">Sejarah</h4>
+                <p class="small text-body-secondary flex-grow-1 mb-3">Sejarah peradaban manusia dan historiografi Nusantara termasuk Sapiens dan Nusantara.</p>
+                <button type="button" class="btn btn-outline-primary btn-sm align-self-start btn-filter-rak touch-target" data-kategori="Sejarah">Lihat Koleksi Rak D</button>
+              </article>
+
+              <article class="kurasi-card d-flex flex-column">
+                <p class="book-meta-category mb-1">Rak E (E-01 s.d. E-03)</p>
+                <h4 class="h6 editorial-serif fw-bold mb-2">Filsafat</h4>
+                <p class="small text-body-secondary flex-grow-1 mb-3">Logika, dialektika, dan filsafat praktis termasuk Filosofi Teras dan Madilog.</p>
+                <button type="button" class="btn btn-outline-primary btn-sm align-self-start btn-filter-rak touch-target" data-kategori="Filsafat">Lihat Koleksi Rak E</button>
+              </article>
+
+              <article class="kurasi-card d-flex flex-column">
+                <p class="book-meta-category mb-1">Seluruh Rak (A s.d. E)</p>
+                <h4 class="h6 editorial-serif fw-bold mb-2">Semua Kategori</h4>
+                <p class="small text-body-secondary flex-grow-1 mb-3">Tampilkan kembali seluruh 12 judul koleksi lokal dari lima rumpun keilmuan.</p>
+                <button type="button" class="btn btn-primary btn-sm align-self-start btn-filter-rak touch-target" data-kategori="Semua">Buka Semua Koleksi</button>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="jadwal" class="py-5">
+      <div class="container">
+        <div class="mb-4">
+          <h2 class="fw-bold mb-1">Jadwal Layanan &amp; Ketentuan Sirkulasi</h2>
+          <p class="text-body-secondary mb-0">Jam buka ruang baca, batas jumlah pinjaman, serta tarif denda
+            keterlambatan per hari.</p>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table-semantik">
+            <caption>Tabel 1: Jam Operasional &amp; Tarif Keterlambatan Perpustakaan Cendikiawan</caption>
+            <thead>
+              <tr>
+                <th scope="col">Hari Layanan</th>
+                <th scope="col">Jam Ruang Baca</th>
+                <th scope="col">Layanan Sirkulasi</th>
+                <th scope="col">Maks. Pinjam</th>
+                <th scope="col">Denda / Hari</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Senin sampai Kamis</th>
+                <td>08.00 - 20.00 WIB</td>
+                <td>08.30 - 19.30 WIB</td>
+                <td>3 Buku / 7 Hari</td>
+                <td>Rp2.000 - Rp3.500</td>
+              </tr>
+              <tr>
+                <th scope="row">Jumat</th>
+                <td>08.00 - 20.30 WIB</td>
+                <td>08.30 - 11.30 &amp; 13.00 - 19.30 WIB</td>
+                <td>3 Buku / 7 Hari</td>
+                <td>Rp2.000 - Rp3.500</td>
+              </tr>
+              <tr>
+                <th scope="row">Sabtu</th>
+                <td>09.00 - 17.00 WIB</td>
+                <td>09.00 - 16.30 WIB</td>
+                <td>3 Buku / 7 Hari</td>
+                <td>Rp2.000 - Rp3.500</td>
+              </tr>
+              <tr>
+                <th scope="row">Minggu &amp; Hari Libur</th>
+                <td colspan="2">Tutup (Akses Katalog Daring Tetap Aktif)</td>
+                <td>-</td>
+                <td>Tidak dihitung</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5">Catatan: Masa peminjaman dapat diperpanjang satu kali (7 hari tambahan) selama eksemplar
+                  tidak sedang dipesan pemustaka lain.</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="arsip-global" class="py-5 bg-vellum border-top border-bottom">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+          <div>
+            <h2 class="fw-bold mb-1">Penelusuran Arsip Global (Open Library API)</h2>
+            <p class="text-body-secondary mb-0">Cari catatan edisi internasional langsung melalui antarmuka publik Open
+              Library.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2" id="topikCepatApi">
+            <button type="button" class="btn btn-outline-secondary btn-sm btn-topik-api touch-target"
+              data-query="indonesia">Indonesia</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm btn-topik-api touch-target"
+              data-query="web design">Web Design</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm btn-topik-api touch-target"
+              data-query="philosophy">Filsafat</button>
+          </div>
+        </div>
+
+        <form id="formApiSearch" class="row g-2 mb-4" novalidate>
+          <div class="col-12 col-md-9">
+            <label for="inputApiCari" class="visually-hidden">Kata kunci arsip global</label>
+            <input type="search" id="inputApiCari" class="form-control touch-target"
+              placeholder="Masukkan topik atau judul pada Open Library (mis. Clean Code, Nusantara, Astronomy)..."
+              value="web design">
+          </div>
+          <div class="col-12 col-md-3">
+            <button type="submit" class="btn btn-primary w-100 touch-target">Cari di Open Library</button>
+          </div>
+        </form>
+
+        <div id="apiLoading" class="text-center py-4 d-none" role="status">
+          <div class="spinner-border spinner-border-sm text-primary me-2" aria-hidden="true"></div>
+          <span>Mengambil hasil pencarian dari Open Library API...</span>
+        </div>
+
+        <div id="apiError" class="alert alert-warning d-none justify-content-between align-items-center flex-wrap gap-2"
+          role="alert">
+          <div>
+            <strong>Arsip global tidak dapat dijangkau.</strong>
+            <span id="apiErrorMsg">Periksa koneksi internet Anda atau coba muat ulang beberapa saat lagi.</span>
+          </div>
+          <button id="btnApiRetry" type="button" class="btn btn-warning btn-sm touch-target">Coba Lagi</button>
+        </div>
+
+        <div id="apiResults" class="row g-3"></div>
+      </div>
+    </section>
+
+    <section id="ebook-gratis" class="py-5">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 pb-3 border-bottom">
+          <div>
+            <h2 class="fw-bold mb-1">Ebook Gratis dari Perpus.org</h2>
+            <p class="text-body-secondary mb-0"><strong id="statEbookGratis">0</strong> judul dari
+              <a href="https://www.perpus.org/ebook-gratis" target="_blank" rel="noopener noreferrer">perpus.org/ebook-gratis</a>
+              (tersimpan di <code>data/buku.json</code> dengan field <code>sumber: "perpus"</code>, tautan membuka halaman baca di Perpus.org).</p>
+          </div>
+          <button id="btnRefreshEbook" type="button" class="btn btn-outline-primary btn-sm touch-target">Muat Ulang</button>
+        </div>
+
+        <div class="editorial-card p-3 p-md-4 mb-4">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-6">
+              <label for="inputEbookCari" class="form-label fw-semibold small">Cari Judul atau Tag</label>
+              <input type="search" id="inputEbookCari" class="form-control touch-target"
+                placeholder="Contoh: motivasi, copywriting, sejarah...">
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="selectEbookKategori" class="form-label fw-semibold small">Kategori Perpus.org</label>
+              <select id="selectEbookKategori" class="form-select touch-target">
+                <option value="Semua">Semua Kategori</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="ebookLoading" class="text-center py-4 d-none" role="status" aria-live="polite">
+          <div class="spinner-border text-primary mb-2" aria-hidden="true"></div>
+          <p class="mb-0 text-body-secondary">Memuat daftar ebook gratis...</p>
+        </div>
+
+        <div id="ebookError" class="alert alert-danger d-none align-items-center justify-content-between flex-wrap gap-2" role="alert">
+          <div>
+            <strong>Gagal memuat ebook gratis.</strong>
+            <span id="ebookErrorMsg">Terjadi gangguan saat membaca berkas ebook.</span>
+          </div>
+          <button id="btnEbookCobaLagi" type="button" class="btn btn-danger btn-sm touch-target">Muat Ulang</button>
+        </div>
+
+        <div id="ebookEmpty" class="text-center py-4 editorial-card d-none">
+          <p class="fw-semibold mb-0">Tidak ada ebook yang sesuai dengan kata kunci atau kategori tersebut.</p>
+        </div>
+
+        <div id="daftarEbook" class="row g-4" aria-live="polite"></div>
+
+        <div class="text-center mt-4">
+          <button id="btnEbookMore" type="button" class="btn btn-outline-primary touch-target d-none">Muat Lebih Banyak</button>
+          <p id="ebookInfoTampil" class="small text-body-secondary mt-2 mb-0"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="py-5 bg-vellum border-top">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-12 col-lg-5">
+            <h2 class="fw-bold mb-3">Catatan Kurasi Koleksi</h2>
+            <div id="kurasiCarousel" class="carousel slide editorial-card p-4" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <figure class="excerpt-box mb-0">
+                    <blockquote class="blockquote mb-2">
+                      <p class="fs-6 editorial-serif">"Tahu kau mengapa aku sayangi kau lebih dari siapa pun? Karena kau
+                        menulis. Suaramu takkan padam ditelan angin."</p>
+                    </blockquote>
+                    <figcaption class="small fw-semibold text-body-secondary mb-0">Bumi Manusia, Pramoedya Ananta Toer (1980) | Rak B-04</figcaption>
+                  </figure>
+                </div>
+                <div class="carousel-item">
+                  <figure class="excerpt-box mb-0">
+                    <blockquote class="blockquote mb-2">
+                      <p class="fs-6 editorial-serif">"Di suatu tempat di semesta ini, ada sesuatu yang luar biasa
+                        menanti untuk diketahui."</p>
+                    </blockquote>
+                    <figcaption class="small fw-semibold text-body-secondary mb-0">Kosmos, Carl Sagan | Rak C-01</figcaption>
+                  </figure>
+                </div>
+                <div class="carousel-item">
+                  <figure class="excerpt-box mb-0">
+                    <blockquote class="blockquote mb-2">
+                      <p class="fs-6 editorial-serif">"Fokuskan tenaga pada hal yang berada dalam kendali pikiran dan
+                        tindakan kita sendiri."</p>
+                    </blockquote>
+                    <figcaption class="small fw-semibold text-body-secondary mb-0">Filosofi Teras, Henry Manampiring (2018) | Rak E-03</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-2 mt-3">
+                <button class="btn btn-outline-secondary btn-sm touch-target" type="button"
+                  data-bs-target="#kurasiCarousel" data-bs-slide="prev"
+                  aria-label="Kutipan sebelumnya">Sebelumnya</button>
+                <button class="btn btn-outline-secondary btn-sm touch-target" type="button"
+                  data-bs-target="#kurasiCarousel" data-bs-slide="next"
+                  aria-label="Kutipan berikutnya">Berikutnya</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-7">
+            <h2 class="fw-bold mb-3">Pertanyaan Seputar Layanan (FAQ)</h2>
+            <div class="accordion accordion-flush editorial-card" id="accordionFaq">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqSatu"
+                    aria-expanded="true" aria-controls="faqSatu">
+                    Bagaimana cara mendaftar anggota Perpustakaan Cendikiawan?
+                  </button>
+                </h3>
+                <div id="faqSatu" class="accordion-collapse collapse show" data-bs-parent="#accordionFaq">
+                  <div class="accordion-body">
+                    Isi formulir pengajuan anggota pada bagian Kontak dengan memilih keperluan <strong>Pendaftaran
+                      Anggota Baru</strong>, atau datang langsung ke Meja Sirkulasi membawa kartu identitas aktif.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqDua" aria-expanded="false" aria-controls="faqDua">
+                    Berapa batas eksemplar dan lama masa peminjaman buku?
+                  </button>
+                </h3>
+                <div id="faqDua" class="accordion-collapse collapse" data-bs-parent="#accordionFaq">
+                  <div class="accordion-body">
+                    Setiap pemustaka dapat meminjam maksimal 3 buku sekaligus hingga 7 hari kalender, dengan tarif denda
+                    keterlambatan antara Rp2.000 sampai Rp3.500 per hari sesuai kategori buku pada tabel jadwal.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqTiga" aria-expanded="false" aria-controls="faqTiga">
+                    Apakah daftar di Rak Saya tersimpan jika tab ditutup?
+                  </button>
+                </h3>
+                <div id="faqTiga" class="accordion-collapse collapse" data-bs-parent="#accordionFaq">
+                  <div class="accordion-body">
+                    Ya. Daftar bookmark favorit, catatan pinjaman aktif, hitungan kehadiran, dan pilihan Mode Terang
+                    atau Gelap tersimpan otomatis pada <code>localStorage</code> peramban Anda.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="py-5 bg-vellum border-top">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12 col-lg-5">
+            <h2 class="fw-bold mb-2">Hubungi Pustakawan &amp; Pendaftaran</h2>
+            <p class="text-body-secondary mb-4">Kirim usulan pengadaan judul baru, permohonan kartu anggota, atau
+              pertanyaan referensi penelitian.</p>
+            <div class="editorial-card p-4">
+              <h3 class="h6 editorial-serif fw-bold text-uppercase mb-3">Alamat Ruang Baca</h3>
+              <p class="mb-2">Jl. Cut Nyak Dien No.16, Griya Prajamukti, Kalisapu, Kec. Slawi, Kabupaten Tegal, Gedung C
+                Lantai 1 Universitas Bhamada.</p>
+              <p class="mb-2"><strong>Email:</strong> pustakawan@cendikiawan.com</p>
+              <p class="mb-0"><strong>Telepon:</strong> 0822-2099-1781</p>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-7">
+            <div id="alertKontak" class="alert alert-success d-none" role="status" aria-live="polite">
+              Pesan Anda berhasil dicatat oleh sistem layanan pustaka.
+            </div>
+
+            <form id="formKontak" class="editorial-card p-4 needs-validation" novalidate>
+              <fieldset>
+                <legend class="h5 editorial-serif fw-bold mb-3">Formulir Pesan &amp; Usulan Koleksi</legend>
+
+                <div class="mb-3">
+                  <label for="kontakNama" class="form-label">Nama Lengkap</label>
+                  <input type="text" class="form-control touch-target" id="kontakNama" placeholder="Nama lengkap Anda"
+                    required>
+                  <div class="invalid-feedback">Nama wajib diisi (minimal 3 karakter).</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="kontakEmail" class="form-label">Alamat Email</label>
+                  <input type="email" class="form-control touch-target" id="kontakEmail" placeholder="email@contoh.com"
+                    required>
+                  <div class="invalid-feedback">Masukkan alamat email yang valid.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="kontakTopik" class="form-label">Keperluan</label>
+                  <select id="kontakTopik" class="form-select touch-target" required>
+                    <option value="">Pilih keperluan...</option>
+                    <option value="Pendaftaran Anggota">Pendaftaran Anggota Baru</option>
+                    <option value="Usulan Buku">Usulan Pengadaan Buku</option>
+                    <option value="Konsultasi Riset">Konsultasi Referensi &amp; Riset</option>
+                  </select>
+                  <div class="invalid-feedback">Pilih salah satu keperluan terlebih dahulu.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="kontakPesan" class="form-label">Pesan atau Detail Usulan</label>
+                  <textarea class="form-control" id="kontakPesan" rows="4" minlength="10"
+                    placeholder="Tuliskan pertanyaan atau judul buku yang ingin diusulkan..." required></textarea>
+                  <div class="invalid-feedback">Pesan wajib diisi, minimal 10 karakter.</div>
+                </div>
+
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="kontakSetuju" required>
+                  <label class="form-check-label" for="kontakSetuju">
+                    Saya menyetujui data ini digunakan untuk layanan informasi Perpustakaan Cendikiawan.
+                  </label>
+                  <div class="invalid-feedback">Centang persetujuan untuk melanjutkan.</div>
+                </div>
+
+                <button class="btn btn-primary btn-lg w-100 touch-target" type="submit">Kirim Pesan ke
+                  Pustakawan</button>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-primary text-light py-4 mt-auto border-top border-secondary">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <p class="editorial-serif fw-bold mb-0">Perpustakaan Cendikiawan</p>
+        <small class="text-light opacity-75">Proyek Terpadu Pemrograman Desain Web: HTML5 Semantik, CSS3, JavaScript,
+          Bootstrap 5.3.3 &amp; Fetch API</small>
+      </div>
+      <div class="d-flex flex-wrap gap-3 small">
+        <a href="#beranda" class="link-light text-decoration-none">Atas</a>
+        <a href="#katalog" class="link-light text-decoration-none">Katalog</a>
+        <a href="#jadwal" class="link-light text-decoration-none">Jadwal</a>
+        <a href="wireframe.html" class="link-warning text-decoration-none fw-semibold">Wireframe UI</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="modalPinjam" tabindex="-1" aria-labelledby="modalPinjamLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title editorial-serif fw-bold" id="modalPinjamLabel">Formulir Peminjaman Buku</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formPinjam" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label for="pinjamNama" class="form-label">Nama Peminjam</label>
+              <input type="text" class="form-control touch-target" id="pinjamNama" placeholder="Nama lengkap peminjam"
+                required>
+              <div class="invalid-feedback">Nama peminjam wajib diisi.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="pinjamEmail" class="form-label">Email Anggota</label>
+              <input type="email" class="form-control touch-target" id="pinjamEmail" placeholder="email@contoh.com"
+                required>
+              <div class="invalid-feedback">Masukkan email anggota yang valid.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="pinjamBuku" class="form-label">Judul Buku Dipilih</label>
+              <select class="form-select touch-target" id="pinjamBuku" required></select>
+              <div class="invalid-feedback">Pilih buku yang tersedia terlebih dahulu.</div>
+            </div>
+
+            <div class="mb-3 d-flex justify-content-between align-items-center bg-vellum p-2 rounded border">
+              <span class="small fw-semibold">Lokasi Rak &amp; Sisa Stok:</span>
+              <span class="badge text-bg-dark" id="pinjamInfoBadge">Rak A-01 (Stok 4)</span>
+            </div>
+
+            <div class="mb-3">
+              <label for="pinjamDurasi" class="form-label">Durasi Pinjam (Hari)</label>
+              <input type="number" class="form-control touch-target" id="pinjamDurasi" min="1" max="14" value="7"
+                required>
+              <div class="invalid-feedback">Durasi peminjaman antara 1 hingga 14 hari.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="pinjamCatatan" class="form-label">Catatan Pengambilan (opsional)</label>
+              <textarea class="form-control" id="pinjamCatatan" rows="2"
+                placeholder="Catatan waktu pengambilan di meja sirkulasi..."></textarea>
+            </div>
+
+            <button class="btn btn-primary w-100 touch-target" type="submit">Konfirmasi Peminjaman</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalDetail" tabindex="-1" aria-labelledby="modalDetailLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title editorial-serif fw-bold" id="modalDetailLabel">Detail Buku</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body" id="detailBukuBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary touch-target" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRak" aria-labelledby="offcanvasRakLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title editorial-serif fw-bold" id="offcanvasRakLabel">Rak Saya</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup panel"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-4">
+      <div>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="fw-bold mb-0">Daftar Bookmark</h6>
+          <button id="btnHapusFavorit" type="button" class="btn btn-link btn-sm text-danger p-0">Kosongkan</button>
+        </div>
+        <ul id="listFavorit" class="list-group list-group-flush"></ul>
+      </div>
+
+      <div>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="fw-bold mb-0">Pinjaman Aktif</h6>
+          <button id="btnHapusPinjaman" type="button" class="btn btn-link btn-sm text-danger p-0">Bersihkan</button>
+        </div>
+        <ul id="listPinjaman" class="list-group list-group-flush"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toastNotifikasi" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite"
+      aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody">Aksi berhasil disimpan.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+          aria-label="Tutup notifikasi"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+
+</html>
