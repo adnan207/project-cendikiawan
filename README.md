@@ -18,6 +18,7 @@ project cendikiawan/
 ├── js/
 │   ├── api.js                    Wrapper Fetch asinkron (data/buku.json & Open Library API)
 │   └── app.js                    State-render controller, validasi form, event delegation, localStorage
+├── vendor/bootstrap/             Bootstrap 5.3.3 ter-commit (css/js) agar deploy statis tetap jalan tanpa build
 ├── .gitignore
 ├── index.html                    Halaman utama semantik + Bootstrap 5.3.3 lokal
 ├── package.json                  Konfigurasi npm (bootstrap@5.3.3 & script serve)
@@ -54,6 +55,6 @@ Lalu buka `http://localhost:3000` (untuk `npm start`) atau `http://localhost:808
 
 ## Catatan Desain & Verifikasi
 
-- Seluruh aset visual (`img/covers/*.jpg`, `img/logo-cendikiawan.png`) dan library CSS/JS (`node_modules/bootstrap/dist/`) bersifat lokal sehingga fitur katalog inti tetap berjalan 100% saat offline.
+- Seluruh aset visual (`img/covers/*.jpg`, `img/logo-cendikiawan.png`) dan library CSS/JS (`vendor/bootstrap/`, salinan ter-commit dari `bootstrap@5.3.3`) bersifat lokal sehingga fitur katalog inti tetap berjalan 100% saat offline dan saat deploy statis (mis. Vercel) tanpa tahap build. Jangan rujuk `node_modules/` dari HTML — folder itu di-gitignore dan tidak ikut ter-deploy.
 - Bagian **Arsip Global** menghubungi `https://openlibrary.org/search.json` dengan batas waktu 9,5 detik dan menampilkan peringatan ramah jika koneksi internet sedang terputus.
 - Bagian **Ebook Gratis** membaca `data/buku.json` yang sama dengan katalog lokal: `scripts/scrape_perpus.py` mengambil 6.892 record dari endpoint publik `GET https://www.perpus.org/api/get/ebook/list` (yang dimuat halaman <https://www.perpus.org/ebook-gratis>) lalu menggabungkannya ke `buku.json` dengan field `"sumber": "perpus"` (koleksi lama tetap `"lokal"`). Skema entri perpus berbeda (tanpa penulis/sampul/stok), jadi seksi ini memfilter `sumber === "perpus"` dan katalog memfilter selainnya; pencarian, filter kategori, dan pemuatan bertahap 24 kartu; tautan membuka halaman baca di Perpus.org. Perbarui data dengan `python scripts/scrape_perpus.py`.
