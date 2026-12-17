@@ -219,12 +219,21 @@ h2,
 
 .hero-controls-bar {
   border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-inline: clamp(0.75rem, 2vw, 1.5rem);
 }
 
 .hero-indicators {
   position: static;
   justify-content: flex-start;
   width: auto;
+}
+
+.hero-arrow {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .ledger-strip {
@@ -499,21 +508,6 @@ h2,
 
   .hero-controls-bar {
     gap: 0.75rem;
-    justify-content: center !important;
-  }
-
-  .hero-nav-group {
-    order: 1;
-    flex: 1 1 100%;
-  }
-
-  .hero-nav-group .btn {
-    flex: 1 1 0;
-  }
-
-  .hero-indicators {
-    order: 2;
-    margin-inline: auto;
   }
 
   #btnRefreshKatalog,
